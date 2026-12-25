@@ -2,8 +2,10 @@
 import Link from 'next/link';
 import { Instagram, Mail, ArrowUp, Zap, ShieldCheck, MessageCircle, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useAdminDemo } from '@/context/AdminDemoContext';
 
 export default function Footer() {
+  const { setShowEntryModal, isGuestAdmin } = useAdminDemo();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -82,9 +84,17 @@ export default function Footer() {
 
         {/* BOTTOM BAR */}
         <div className="border-t-4 border-gray-900 pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-[10px] font-black uppercase italic text-gray-500 tracking-[0.3em]">
-            © 2026 JUNGLI STORE. BORN OF FIRE.
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <p className="text-[10px] font-black uppercase italic text-gray-500 tracking-[0.3em]">
+              © 2026 JUNGLI STORE. BORN OF FIRE.
+            </p>
+            <button
+              onClick={() => setShowEntryModal(true)}
+              className="text-[10px] font-black uppercase italic text-gray-400 hover:text-jungli-orange underline transition-colors"
+            >
+              {isGuestAdmin ? "Guest Admin Active (Switch Mode)" : "Switch Role / Guest Admin Demo"}
+            </button>
+          </div>
           
           <button 
             onClick={scrollToTop}

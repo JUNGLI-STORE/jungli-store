@@ -2,14 +2,16 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShoppingBag, Search, User, X, Package, LogOut, ChevronRight } from 'lucide-react';
+import { ShoppingBag, Search, User, X, Package, LogOut, ChevronRight, LayoutDashboard, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { useCart } from '@/context/CartContext';
+import { useAdminDemo } from '@/context/AdminDemoContext';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
 
 export default function Navbar() {
   const { cart, setIsCartOpen } = useCart();
+  const { isAdminAccess, isGuestAdmin, exitGuestAdmin } = useAdminDemo();
   const router = useRouter();
   const [user, setUser] = useState<any>(null);
   
@@ -69,9 +71,37 @@ export default function Navbar() {
       {/* MAIN NAVBAR - Using grid-cols-3 to force logo to the center */}
       <nav className="relative z-[110] bg-white border-b-4 border-black px-4 md:px-8 py-4 grid grid-cols-3 items-center shadow-brutal-sm">
         
-        {/* LEFT COLUMN: Empty space (or menu icon if needed later) */}
-        <div className="flex justify-start">
-           {/* Placeholder to balance the centered logo */}
+        {/* LEFT COLUMN: Admin Dashboard button when Guest Admin or Real Admin is active */}
+        <div className="flex justify-start items-center gap-2">
+          {isAdminAccess && (
+            <>
+              <Link
+                href="/admin"
+                className="inline-flex items-center gap-1.5 md:gap-2 bg-black text-white px-2.5 md:px-4 py-2 border-2 border-black font-[1000] uppercase italic text-[10px] md:text-xs shadow-brutal-sm hover:bg-jungli-orange hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+              >
+                <LayoutDashboard size={15} />
+                <span className="hidden sm:inline">Admin Dashboard</span>
+                <span className="sm:hidden">Admin</span>
+                {isGuestAdmin && (
+                  <span className="hidden md:inline bg-yellow-400 text-black px-1.5 py-0.5 text-[9px] border border-black leading-none">
+                    GUEST
+                  </span>
+                )}
+              </Link>
+              {isGuestAdmin && (
+                <button
+                  onClick={() => {
+                    exitGuestAdmin();
+                    router.push('/');
+                  }}
+                  title="Exit Guest Admin & Restore Demo Data"
+                  className="hidden lg:inline-flex items-center gap-1 bg-white text-red-600 px-2.5 py-2 border-2 border-black font-black uppercase italic text-[10px] hover:bg-red-50 transition-colors"
+                >
+                  <ShieldCheck size={13} /> Exit Demo
+                </button>
+              )}
+            </>
+          )}
         </div>
 
         {/* MIDDLE COLUMN: Centered Brand Logo */}

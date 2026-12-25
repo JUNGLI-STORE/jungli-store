@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { CartProvider } from "@/context/CartContext";
+import { AdminDemoProvider } from "@/context/AdminDemoContext";
 import Navbar from "@/components/Navbar";
 import CartSidebar from "@/components/CartSidebar";
 import PreLoader from "@/components/PreLoader";
+import EntryRoleModal from "@/components/EntryRoleModal";
 import Footer from "@/components/Footer";
 import ReviewsWidget from "@/components/ReviewsWidget";
 
@@ -84,24 +86,28 @@ export default function RootLayout({
         </noscript>
         {/* --- META PIXEL CODE END --- */}
 
-        <CartProvider>
-          
-          <PreLoader /> 
+        <AdminDemoProvider>
+          <CartProvider>
+            
+            <PreLoader /> 
 
-          <Navbar />
+            <EntryRoleModal />
 
-          {children}
+            <Navbar />
 
-          <Footer />
+            {children}
 
-          <CartSidebar />
-          
-          <ReviewsWidget />
+            <Footer />
 
-          <Analytics />
-          <SpeedInsights />
+            <CartSidebar />
+            
+            <ReviewsWidget />
 
-        </CartProvider>
+            <Analytics />
+            <SpeedInsights />
+
+          </CartProvider>
+        </AdminDemoProvider>
       </body>
     </html>
   );
